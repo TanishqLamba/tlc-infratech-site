@@ -133,8 +133,11 @@ export function Header() {
 
       {menuOpen ? (
         <div className="fixed inset-0 z-[70] lg:hidden">
-          <div className="scrim" onClick={() => setMenuOpen(false)} aria-hidden="true" />
-          <div className="glass-solid absolute inset-x-3 top-3 rounded-[28px] p-5" style={{ animation: 'sheet-in 0.45s cubic-bezier(0.22,1,0.36,1) both' }}>
+          <div className="absolute inset-0 bg-black/80" onClick={() => setMenuOpen(false)} aria-hidden="true" />
+          <div
+            className="menu-sheet absolute inset-x-3 top-3 max-h-[calc(100svh-1.5rem)] overflow-y-auto overscroll-contain rounded-[28px] p-5"
+            style={{ animation: 'sheet-in 0.45s cubic-bezier(0.22,1,0.36,1) both' }}
+          >
             <div className="flex items-center justify-between">
               <span className="text-sm font-extrabold uppercase tracking-[0.2em]">TLC INFRATECH</span>
               <button type="button" onClick={() => setMenuOpen(false)} aria-label="Close menu" className="grid h-9 w-9 place-items-center rounded-full border border-white/15">

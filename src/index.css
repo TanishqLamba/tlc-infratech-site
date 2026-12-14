@@ -147,6 +147,14 @@ select {
     0 40px 120px rgba(0, 0, 0, 0.8);
 }
 
+/* Mobile menu panel: solid on purpose. A large blur here smears the whole
+   page behind it on phones, so this panel uses no backdrop-filter. */
+.menu-sheet {
+  background: #0c0c0f;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.8);
+}
+
 .hairline {
   border-color: var(--hair);
 }

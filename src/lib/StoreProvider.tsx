@@ -81,6 +81,7 @@ interface StoreValue {
   clearCart: () => void;
   signup: (input: { name: string; email: string; phone: string; password: string }) => Promise<SignupResult>;
   verifyOtp: (email: string, code: string) => Promise<void>;
+  resendOtp: (email: string) => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   requestPasswordReset: (email: string) => Promise<{ devLink?: string }>;
@@ -393,6 +394,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     },
     [hydrateProfile],
   );
+
+  const resendOtp = useCallback(async (email: string) => {
+    if (isSupabaseMode && supabase) {
+      const { error } = await supabase.auth.resend({ type: 'signup', email: email.trim().toLowerCase() });
+      if (error) throw new Error(error.message);
+      return;
+    }
+    throw new Error('Preview mode does not send email. Restart the sign up to get a new code.');
+  }, []);
 
   const login = useCallback(
     async (email: string, password: string) => {
@@ -953,6 +963,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     clearCart,
     signup,
     verifyOtp,
+    resendOtp,
     login,
     logout,
     requestPasswordReset,

@@ -9,7 +9,7 @@ type View = 'login' | 'signup' | 'otp' | 'forgot' | 'sent';
 
 export function AccountModal() {
   const { accountOpen, setAccountOpen, toast } = useUi();
-  const { user, login, signup, verifyOtp, requestPasswordReset, logout, mode, googleLogin } = useStore();
+  const { user, login, signup, verifyOtp, resendOtp, requestPasswordReset, logout, mode, googleLogin } = useStore();
   const navigate = useNavigate();
 
   const [view, setView] = useState<View>('login');
@@ -148,11 +148,10 @@ export function AccountModal() {
             <p className="text-[13px] leading-relaxed text-white/50">
               Enter the 6-digit code sent to <span className="text-white/85">{email}</span>.
             </p>
-            {mode === 'supabase' && !devCode ? (
-              <p className="mt-4 text-[12px] leading-relaxed text-white/40">
-                If your Supabase project needs email confirmation, open the link in that email first. It also signs you in.
-              </p>
-            ) : null}
+            <p className="mt-2 text-[12px] leading-relaxed text-white/40">
+              The code arrives in an email from TLC INFRATECH. It is valid for one hour. Check the spam folder if you do
+              not see it.
+            </p>
             {devCode ? (
               <div className="mt-5 rounded-[16px] border border-white/15 bg-white/[0.04] p-4">
                 <p className="label-xs">Preview code · email service not connected</p>
@@ -173,7 +172,20 @@ export function AccountModal() {
             <button type="submit" className="btn btn-primary mt-5 w-full" disabled={busy || otp.length !== 6}>
               {busy ? <span className="spinner" /> : 'Verify and continue'}
             </button>
-            <button type="button" onClick={() => setView('login')} className="btn btn-ghost mt-2 w-full">
+            <button
+              type="button"
+              className="btn btn-ghost mt-2 w-full"
+              disabled={busy || mode !== 'supabase'}
+              onClick={() =>
+                void run(async () => {
+                  await resendOtp(email);
+                  toast('A new code is on the way.');
+                })
+              }
+            >
+              Send a new code
+            </button>
+            <button type="button" onClick={() => setView('login')} className="btn btn-ghost mt-1 w-full">
               Back to sign in
             </button>
           </form>
