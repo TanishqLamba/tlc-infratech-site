@@ -45,6 +45,21 @@ In live mode the owner is the Supabase Auth user whose `profiles.role` is `owner
 Staff and customer accounts are created and deleted on the server through `/api/admin/team` with
 the service role key. Only the owner can call it.
 
+### Google sign in
+
+The account sheet has **Continue with Google** for customers and staff. To turn it on:
+
+1. In Google Cloud, create an OAuth client of type **Web application**.
+2. Add `https://<project-ref>.supabase.co/auth/v1/callback` as the redirect URI.
+3. In Supabase open **Authentication → Sign In / Providers → Google**, paste the client ID and the
+   client secret, and enable it.
+4. Add `https://your-site.onrender.com` to **Authentication → URL Configuration** as the site URL,
+   and the same address plus `/orders` to the redirect list.
+
+Sign-in sessions are stored on the device, so a person stays signed in until they sign out. The same
+web build can be wrapped for Android and Apple later (for example with Capacitor); the layout already
+uses safe-area padding and a standalone web app manifest.
+
 Customers create their own account, receive a 6-digit code, then place orders and follow the live
 tracker. In preview mode the OTP is shown in the account sheet and printed in the server console.
 
