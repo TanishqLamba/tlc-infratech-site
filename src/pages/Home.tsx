@@ -63,6 +63,14 @@ export function Home() {
               <Link to="/track" className="btn btn-glass">
                 Track a delivery
               </Link>
+              <a
+                href="https://tlc-architecture.ai.studio"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-glass"
+              >
+                Architecture website
+              </a>
             </div>
           </div>
 
