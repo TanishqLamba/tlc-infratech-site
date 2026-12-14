@@ -71,12 +71,12 @@ export function Header() {
               My orders
             </NavLink>
             {user?.role === 'owner' ? (
-              <NavLink to="/owner" className={`${linkClass({ isActive: location.pathname === '/owner' })} hidden xl:inline`}>
+              <NavLink to="/owner" className={`${linkClass({ isActive: location.pathname === '/owner' })} hidden 2xl:inline`}>
                 Owner console
               </NavLink>
             ) : null}
             {user?.role === 'staff' ? (
-              <NavLink to="/staff" className={`${linkClass({ isActive: location.pathname === '/staff' })} hidden xl:inline`}>
+              <NavLink to="/staff" className={`${linkClass({ isActive: location.pathname === '/staff' })} hidden 2xl:inline`}>
                 Staff page
               </NavLink>
             ) : null}
