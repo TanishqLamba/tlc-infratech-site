@@ -21,6 +21,8 @@ services:
         value: 0.0.0.0
       - key: OWNER_EMAIL
         value: tanishqlamba16@gmail.com
+      - key: APP_URL
+        value: https://tlc-infratech.onrender.com
       - key: OWNER_PASSWORD_HASH
         sync: false
       - key: SUPABASE_URL
