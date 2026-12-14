@@ -78,6 +78,7 @@ export function Footer() {
                 <li><Link to="/#yard" className="transition-colors hover:text-white">The yard</Link></li>
                 <li><Link to="/orders" className="transition-colors hover:text-white">My orders</Link></li>
                 <li><Link to="/owner" className="text-white/35 transition-colors hover:text-white">Owner portal</Link></li>
+                <li><Link to="/privacy" className="transition-colors hover:text-white">Privacy</Link></li>
               </ul>
             </div>
             <div className="col-span-2 sm:col-span-1">

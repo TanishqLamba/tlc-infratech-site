@@ -16,6 +16,7 @@ import { MyOrders } from './pages/MyOrders';
 import { Owner } from './pages/Owner';
 import { Staff } from './pages/Staff';
 import { ResetPassword } from './pages/ResetPassword';
+import { Privacy } from './pages/Privacy';
 import { Progress } from './components/Progress';
 
 function ScrollToTop() {
@@ -39,6 +40,7 @@ function RoutedPages() {
         <Route path="/owner" element={<Owner />} />
         <Route path="/staff" element={<Staff />} />
         <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/privacy" element={<Privacy />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
