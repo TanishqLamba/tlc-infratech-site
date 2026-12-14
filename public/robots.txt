@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /owner
+Disallow: /staff
+Disallow: /orders
+Disallow: /checkout
+Disallow: /reset-password

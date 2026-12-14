@@ -1,0 +1,43 @@
+# Render blueprint — one free web service for the TLC INFRATECH storefront.
+# 1. Push this repo to GitHub.
+# 2. In Render: New → Blueprint → pick the repo.
+# 3. Render asks for the env values marked sync:false. Paste them from .env
+#    (Supabase URL, anon key, service role key, owner password hash).
+services:
+  - type: web
+    name: tlc-infratech
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: OWNER_EMAIL
+        value: tanishqlamba16@gmail.com
+      - key: OWNER_PASSWORD_HASH
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      # The browser bundle needs the public keys at build time.
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
