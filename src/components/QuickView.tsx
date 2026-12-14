@@ -67,7 +67,7 @@ export function QuickView() {
                 <div className="text-right">
                   <p className="label-xs">Yard stock</p>
                   <p className="num mt-1 text-sm font-semibold text-white/80">{fmtQty(material.stock)} {material.base_unit}</p>
-                  <p className="mt-1 text-[11px] text-white/35">Live count, Panipat yard</p>
+                  <p className="mt-1 text-[11px] text-white/35">Stock at the Panipat yard</p>
                 </div>
               </div>
 

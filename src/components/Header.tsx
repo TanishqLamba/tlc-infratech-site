@@ -179,7 +179,7 @@ export function Header() {
               )}
             </nav>
             <div className="mt-5 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-white/35">
-              <span>{mode === 'supabase' ? 'Live catalogue' : 'Preview build'}</span>
+              <span>{mode === 'supabase' ? 'Yard catalogue' : 'Preview build'}</span>
               <a href="tel:+917495014798" className="num hover:text-white">+91 7495014798</a>
             </div>
           </div>
