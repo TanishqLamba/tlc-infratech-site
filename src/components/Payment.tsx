@@ -39,6 +39,7 @@ export function UpiPaymentPanel({ order }: { order: Order }) {
   const [utr, setUtr] = useState(order.payment?.utr ?? '');
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
 
   const amount = order.total.toFixed(2);
   const link = `upi://pay?pa=${encodeURIComponent(upi.upi_id)}&pn=${encodeURIComponent(upi.payee)}&am=${amount}&cu=INR&tn=${encodeURIComponent(order.code)}`;
@@ -58,12 +59,15 @@ export function UpiPaymentPanel({ order }: { order: Order }) {
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     setBusy(true);
+    setError('');
     try {
       await submitUtr(order.id, utr, note);
       toast('Payment reference sent. The yard will check it.');
       setNote('');
-    } catch (error) {
-      toast(error instanceof Error ? error.message : 'Could not send the reference.', 'error');
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Could not send the reference.';
+      setError(message);
+      toast(message, 'error');
     } finally {
       setBusy(false);
     }
@@ -119,11 +123,17 @@ export function UpiPaymentPanel({ order }: { order: Order }) {
             </dl>
           ) : null}
 
+          {order.payment_status === 'submitted' && !done ? (
+            <p className="mt-3 rounded-full border border-amber-300/30 bg-amber-300/10 px-3 py-1.5 text-[11px] text-amber-100">
+              The yard is checking this reference. Dispatch opens once it matches.
+            </p>
+          ) : null}
+
           {done ? (
             <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1.5 text-[11px] text-emerald-200">
               <CheckIcon className="h-3 w-3" /> Payment received. The yard can dispatch.
             </p>
-          ) : (
+          ) : order.payment_status === 'submitted' ? null : (
             <form onSubmit={submit} className="mt-3 grid gap-2">
               <label className="field-label" htmlFor={`utr-${order.id}`}>
                 {order.payment_status === 'rejected' ? 'Send a new UPI reference' : 'UPI reference (UTR)'}
@@ -145,6 +155,7 @@ export function UpiPaymentPanel({ order }: { order: Order }) {
               <button type="submit" className="btn btn-primary mt-1 justify-center" disabled={busy}>
                 {busy ? <span className="spinner" /> : 'Send for verification'}
               </button>
+              {error ? <p className="text-[11px] text-red-300">{error}</p> : null}
             </form>
           )}
         </div>

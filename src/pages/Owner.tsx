@@ -60,7 +60,8 @@ export function Owner() {
   }
 
   const open = orders.filter((o) => o.status !== 'reached' && o.status !== 'cancelled');
-  const waitingPayment = orders.filter((o) => o.payment_status === 'submitted');
+  // A payment row can land before the order row is stamped, so check both.
+  const waitingPayment = orders.filter((o) => o.payment_status === 'submitted' || o.payment?.status === 'submitted');
 
   const advance = async (orderId: string, stage: DeliveryStage) => {
     const target = orders.find((o) => o.id === orderId);

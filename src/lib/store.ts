@@ -729,9 +729,16 @@ export async function submitSupabaseUtr(order: Order, utr: string, note: string)
     upi_id: DEFAULT_UPI.upi_id,
   };
   const existing = order.payment;
-  const { error } = existing
-    ? await supabase.from('payments').update(row).eq('id', existing.id)
-    : await supabase.from('payments').insert({ order_id: order.id, ...row });
+  let error = null;
+  if (existing) {
+    ({ error } = await supabase.from('payments').update(row).eq('id', existing.id));
+  } else {
+    ({ error } = await supabase.from('payments').insert({ order_id: order.id, ...row }));
+    // A payment row may already exist (for example after a rejected reference).
+    if (error && /duplicate key|23505/i.test(`${error.code} ${error.message}`)) {
+      ({ error } = await supabase.from('payments').update(row).eq('order_id', order.id));
+    }
+  }
   if (error) throw new Error(error.message);
   await supabase.from('order_events').insert({
     order_id: order.id,
