@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { StoreProvider } from './lib/StoreProvider';
+import { StoreProvider, useStore } from './lib/StoreProvider';
 import { UiProvider } from './components/UiProvider';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -37,14 +37,28 @@ function RoutedPages() {
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/track" element={<Track />} />
         <Route path="/orders" element={<MyOrders />} />
-        <Route path="/owner" element={<Owner />} />
-        <Route path="/staff" element={<Staff />} />
+        <Route path="/owner" element={<OwnerOnly />} />
+        <Route path="/staff" element={<TeamOnly />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
   );
+}
+
+function OwnerOnly() {
+  const { ready, user } = useStore();
+  if (!ready) return <div className="min-h-[70svh]" />;
+  if (user?.role !== 'owner') return <NotFound />;
+  return <Owner />;
+}
+
+function TeamOnly() {
+  const { ready, user } = useStore();
+  if (!ready) return <div className="min-h-[70svh]" />;
+  if (user?.role !== 'owner' && user?.role !== 'staff') return <NotFound />;
+  return <Staff />;
 }
 
 function NotFound() {

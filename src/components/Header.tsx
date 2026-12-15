@@ -152,12 +152,9 @@ export function Header() {
                 { label: 'Search materials', to: '#search' },
               { label: 'Track order', to: '/track' },
                 { label: 'My orders', to: '/orders' },
-                { label: user ? 'My account' : 'Account / owner login', to: '#account' },
-                ...(user?.role === 'owner'
-                  ? [{ label: 'Owner console', to: '/owner' }]
-                  : user?.role === 'staff'
-                    ? [{ label: 'Staff page', to: '/staff' }]
-                    : [{ label: 'Owner portal', to: '/owner' }]),
+                { label: user ? 'My account' : 'Account / sign in', to: '#account' },
+                ...(user?.role === 'owner' ? [{ label: 'Owner console', to: '/owner' }] : []),
+                ...(user?.role === 'staff' ? [{ label: 'Staff page', to: '/staff' }] : []),
               ].map((item) =>
                 item.to === '#account' || item.to === '#search' ? (
                   <button
