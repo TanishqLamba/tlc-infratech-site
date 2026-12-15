@@ -212,7 +212,12 @@ supabase/schema.sql     tables, RLS, payment gate, audit triggers, realtime, see
 2. In Render: **New → Blueprint**, pick the repo. `render.yaml` is read automatically.
 3. Paste the env values Render asks for: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`,
    `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `OWNER_PASSWORD_HASH` and the SMTP values.
-4. Deploy. Health check is `/api/health`. The free plan sleeps after 15 minutes of no traffic and
-   wakes on the next request.
+4. Deploy. Health check is `/api/health` (`"mail":"smtp"` means the mail settings are loaded).
+   The free plan sleeps after 15 minutes of no traffic and wakes on the next request.
+
+> **Render free tier and email:** Render blocks outbound traffic to SMTP ports 25, 465 and 587 on
+> free web services. Supabase Auth email (sign-up code and password reset) still sends because
+> Supabase's servers deliver it. Order notification email from the Render server needs either a paid
+> Render instance or an HTTPS email API (for example Brevo) instead of SMTP.
 
 `VITE_*` values are read at build time, so change them and rebuild if the Supabase project moves.
