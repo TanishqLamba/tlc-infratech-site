@@ -99,6 +99,19 @@ export function Owner() {
         <Link to="/" className="btn btn-ghost">Storefront</Link>
       </div>
 
+      {waitingPayment.length > 0 && tab !== 'approvals' ? (
+        <button
+          type="button"
+          onClick={() => setTab('approvals')}
+          className="mt-5 flex w-full items-center justify-between gap-3 rounded-[16px] border border-amber-300/40 bg-amber-300/10 px-4 py-3 text-left text-[12px] text-amber-100"
+        >
+          <span>
+            {waitingPayment.length} payment {waitingPayment.length === 1 ? 'check is' : 'checks are'} waiting for approval.
+          </span>
+          <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em]">Open approvals →</span>
+        </button>
+      ) : null}
+
       <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1">
         {TABS.map(([key, label]) => (
           <button

@@ -72,9 +72,10 @@ tracker. In preview mode the OTP is shown in the account sheet and printed in th
 - `/track` — live six-stage delivery timeline by order code.
 - `/orders` — account order history with inline trackers.
 - `/checkout` — server-verified totals, GST and yard delivery.
-- `/staff` — staff console: dispatch, payment checks, materials, customer edits.
+- `/staff` — staff console: dispatch, payment checks, materials, customer edits. Hidden from the
+  public and shows a 404 page unless an owner or staff account is signed in.
 - `/owner` — owner console: dispatch, payment approvals, sales and analytics, customers, staff,
-  materials and settings.
+  materials and settings. Hidden from the public and shows a 404 page unless the owner is signed in.
 - `/reset-password` — email reset link target.
 
 ---
@@ -92,7 +93,14 @@ Pick one provider in `.env`:
 **Gmail App Password — free**
 1. Turn on 2-Step Verification in your Google Account.
 2. Create an *App password*.
-3. Set `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_SECURE=true`, `SMTP_USER`, `SMTP_PASS`.
+3. Set `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_SECURE=false`, `SMTP_USER`,
+   `SMTP_PASS`, and `SMTP_FROM="TLC INFRATECH <your-gmail-address>"`. Gmail requires the sender
+   address to match the signed-in Gmail account.
+
+Supabase Auth email (sign-up code and password reset) uses the same sender. Set it in Supabase:
+**Authentication → Emails → SMTP Settings** with host `smtp.gmail.com`, port `587`, the Gmail
+address, and the App password. Then edit the Confirmation template to show `{{ .Token }}` and keep
+**Email OTP Length** at 6.
 
 Routes that send mail:
 
@@ -115,15 +123,17 @@ the app. In `NODE_ENV=production` the code is never returned by the API.
 1. Create a free project at supabase.com.
 2. Run `supabase/schema.sql` in the SQL editor.
 3. Copy the project URL and anon key into `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-4. Sign up once as `owner@tlcinfratech.in`, then run:
+4. Sign up once as `tanishqlamba16@gmail.com`, then run:
    ```sql
-   update public.profiles set role = 'owner' where email = 'owner@tlcinfratech.in';
+   update public.profiles set role = 'owner' where email = 'tanishqlamba16@gmail.com';
    ```
 5. Confirm email OTP delivery in Supabase Auth uses the `{{ .Token }}` template if you want the
    in-app code step.
 
 The client switches to Supabase automatically when both variables exist. Realtime is enabled on
-`orders` and `delivery_logs`, and the owner console subscribes to both.
+`orders`, `delivery_logs`, `payments` and `order_events`. The console also polls while the page is
+visible and refreshes when the phone wakes or reconnects, so payment checks appear without a manual
+reload.
 
 ### Security model
 

@@ -261,7 +261,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         .on('postgres_changes', { event: '*', schema: 'public', table: 'delivery_logs' }, () => setTick((t) => t + 1))
         .on('postgres_changes', { event: '*', schema: 'public', table: 'payments' }, () => setTick((t) => t + 1))
         .on('postgres_changes', { event: '*', schema: 'public', table: 'order_events' }, () => setTick((t) => t + 1))
-        .subscribe();
+        .subscribe((status) => {
+          // Refresh again whenever the live link reconnects after sleep or signal loss.
+          if (status === 'SUBSCRIBED') setTick((t) => t + 1);
+        });
       return () => {
         void client.removeChannel(channel);
       };
@@ -274,6 +277,28 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
     return;
   }, [ready, user]);
+
+  /* Phones sleep and drop the live link. Poll while visible and refresh on return. */
+  useEffect(() => {
+    if (!ready || !user) return;
+    const refresh = () => setTick((t) => t + 1);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refresh();
+    };
+    window.addEventListener('focus', refresh);
+    window.addEventListener('online', refresh);
+    document.addEventListener('visibilitychange', onVisible);
+    const team = user.role !== 'customer';
+    const id = window.setInterval(() => {
+      if (document.visibilityState === 'visible') refresh();
+    }, team ? 10000 : 30000);
+    return () => {
+      window.removeEventListener('focus', refresh);
+      window.removeEventListener('online', refresh);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.clearInterval(id);
+    };
+  }, [ready, user?.id, user?.role]);
 
   const cartLines = useMemo(() => {
     return cart

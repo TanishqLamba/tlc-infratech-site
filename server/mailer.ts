@@ -5,7 +5,10 @@ const host = process.env.SMTP_HOST?.trim();
 const port = Number(process.env.SMTP_PORT || 587);
 const user = process.env.SMTP_USER?.trim();
 const pass = process.env.SMTP_PASS?.trim();
-const from = process.env.SMTP_FROM?.trim() || 'TLC INFRATECH <no-reply@tlcinfratech.in>';
+const from =
+  process.env.SMTP_FROM?.trim() ||
+  process.env.MAIL_FROM?.trim() ||
+  `TLC INFRATECH <${user || 'tanishqlamba16@gmail.com'}>`;
 const appUrl = (process.env.APP_URL || 'http://127.0.0.1:5173').replace(/\/$/, '');
 
 export const mailConfigured = Boolean(host && user && pass);
